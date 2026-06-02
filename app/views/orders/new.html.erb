@@ -1,0 +1,10 @@
+<h1>New Order</h1>
+
+<%= form_with model: @order, local: true do |f| %>
+  <div>
+    <%= f.label :discount_code_id %>
+    <%= f.collection_select :discount_code_id, DiscountCode.all, :id, :code, include_blank: true %>
+  </div>
+
+  <%= f.submit "Create Order" %>
+<% end %>
