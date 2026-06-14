@@ -10,6 +10,9 @@ common: &defaults
   # Distro: true (default).
   # Set to false if you manually manage the agent middleware stack.
   monitor_mode: true
+  ai_monitoring.enabled: true
+  span_events.max_samples_stored: 10000
+  custom_insights_events.max_samples_stored: 100000
 
   # Distributed Tracing
   distributed_tracing:
