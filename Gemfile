@@ -36,6 +36,8 @@ gem "thruster", require: false
 gem "newrelic_rpm"
 
 
+gem "dotenv-rails", groups: [ :development, :test ]
+
 group :development, :test do
   gem "rspec-rails"
   gem "factory_bot_rails"

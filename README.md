@@ -62,6 +62,8 @@ curl -X POST http://localhost:3000/orders \
 ## Setup
 
 ```bash
+cp .env.example .env
+# Edit .env and set your NEW_RELIC_LICENSE_KEY
 bundle install
 bin/rails db:create db:migrate
 ```
