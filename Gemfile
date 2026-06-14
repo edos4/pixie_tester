@@ -32,6 +32,10 @@ gem "kamal", require: false
 # Add HTTP asset caching/compression and X-Sendfile acceleration to Puma [https://github.com/basecamp/thruster/]
 gem "thruster", require: false
 
+# Monitoring
+gem "newrelic_rpm"
+
+
 group :development, :test do
   gem "rspec-rails"
   gem "factory_bot_rails"

@@ -79,6 +79,35 @@ bundle exec rspec spec/models/order_spec.rb \
 
 Expected: 9 examples, 4 failures.
 
+---
+
+## Monitoring (New Relic)
+
+This app includes the New Relic Ruby agent (newrelic_rpm) out of the box. To start sending APM data:
+
+1. **Sign up / Log in** at [newrelic.com](https://newrelic.com) and create a Ruby app.
+2. **Grab your license key** from Account settings → API keys.
+3. **Set environment variables** (do not commit the license key):
+
+   ```bash
+   export NEW_RELIC_APP_NAME="PixieTester"
+   export NEW_RELIC_LICENSE_KEY="<your-license-key>"
+   ```
+
+4. **(Optional) Configure via config/newrelic.yml** — the provided file already enables distributed tracing, error collection, and browser RUM. Override any setting there or via env vars.
+5. **Deploy / restart** the app. Within a minute, you should see data in New Relic APM & Services → PixieTester.
+
+### What is collected
+
+- **Transactions** – Rails controller & middleware response times
+- **Errors** – uncaught exceptions (NoMethodError, ParameterMissing, etc.)
+- **Distributed traces** – end-to-end request flow
+- **Browser (RUM)** – real-user page-load metrics (auto-injected in production)
+
+### Disabling locally
+
+Development and test environments already have `monitor_mode: false` so no data is sent.
+
 ## Pixie Workflow
 
 1. Pixie's New Relic integration creates a GitHub issue from each error.

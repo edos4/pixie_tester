@@ -1,0 +1,65 @@
+# New Relic Agent Configuration
+# https://docs.newrelic.com/docs/apm/ruby/configuration/ruby-agent-configuration/
+
+common: &defaults
+  # Make sure these are set via environment variables in production
+  # NEW_RELIC_APP_NAME
+  # NEW_RELIC_LICENSE_KEY
+
+  # Tells the agent to install its middleware for controller, Rack, etc.
+  # Distro: true (default).
+  # Set to false if you manually manage the agent middleware stack.
+  monitor_mode: true
+
+  # Distributed Tracing
+  distributed_tracing:
+    enabled: true
+
+  # Transaction Tracing
+  transaction_tracer:
+    enabled: true
+    transaction_threshold: apdex_f
+    record_sql: obfuscated
+    stack_trace_threshold: 0.5
+
+  # Browser Monitoring (JavaScript injection for end-user metrics)
+  # Disable if you don't want the RUM (Real User Monitoring) snippet
+  # automatically injected into pages.
+  browser_monitoring:
+    auto_instrument: true
+
+  # Error Collection
+  # Log errors that occur within transactions.  Disable in development if noisy.
+  error_collector:
+    enabled: true
+    capture_events: true
+    ignore_errors: "ActionController::RoutingError,Sinatra::NotFound"
+
+  # Logging
+  log_level: info
+
+# Development environment
+development:
+  <<: *defaults
+  monitor_mode: false
+  error_collector:
+    enabled: false
+  transaction_tracer:
+    enabled: false
+
+# Test environment
+test:
+  <<: *defaults
+  monitor_mode: false
+  error_collector:
+    enabled: false
+  transaction_tracer:
+    enabled: false
+
+# Production environment (or staging)
+production:
+  <<: *defaults
+
+# Staging
+custom:
+  <<: *defaults
